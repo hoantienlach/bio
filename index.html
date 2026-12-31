@@ -12,138 +12,138 @@
     }
 
     body {
-      background-color: #1c1c1c;
+      background: radial-gradient(circle at top, #2a1d14 0%, #141414 45%, #111111 100%);
       color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 36px 16px 48px;
+      padding: 40px 16px 56px;
     }
 
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       text-align: center;
       position: relative;
     }
 
     .share-btn {
       position: absolute;
-      top: -12px;
+      top: -14px;
       right: 0;
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.75);
-      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #111;
-      transition: opacity 0.2s;
+      color: #fff;
+      transition: all 0.2s ease;
     }
-    .share-btn:hover { opacity: 0.9; }
+    .share-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.05);
+    }
 
     .avatar {
-      width: 116px;
-      height: 116px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #ff6a00;
-      margin-top: 24px;
+      border: 3px solid #ff6a00;
+      box-shadow: 0 0 24px rgba(255, 106, 0, 0.35);
+      margin-top: 16px;
       margin-bottom: 14px;
       background-color: #ffffff;
     }
 
     .name {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 23px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
       margin-bottom: 6px;
     }
 
     .bio {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
-      color: #e6e6e6;
-      margin-bottom: 24px;
+      color: #cfcfcf;
+      margin-bottom: 26px;
     }
 
     .links {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .link-btn {
       display: flex;
       align-items: center;
+      justify-content: center;
       position: relative;
       width: 100%;
-      min-height: 54px;
+      min-height: 58px;
       background-color: #ffffff;
-      color: #111111;
+      color: #141414;
       text-decoration: none;
-      border-radius: 10px;
-      padding: 10px 44px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
+      border-radius: 14px;
+      padding: 12px 42px;
+      font-size: 14.5px;
       font-weight: 700;
-      justify-content: center;
-      line-height: 1.3;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      line-height: 1.35;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
     .link-btn:hover {
       transform: translateY(-2px);
-      background-color: #f2f2f2;
+      background-color: #fff7f0;
+      box-shadow: 0 8px 20px rgba(255, 106, 0, 0.22);
     }
 
-    .link-icon {
-      position: absolute;
-      left: 10px;
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      object-fit: cover;
+    .link-btn span.label {
+      display: block;
+      text-align: center;
     }
 
     .link-arrow {
       position: absolute;
       right: 16px;
-      font-size: 18px;
-      font-weight: normal;
-      color: #222;
+      font-size: 20px;
+      font-weight: 500;
+      color: #ff6a00;
     }
 
-    /* Khu vực Video hướng dẫn */
     .video-section {
-      margin-top: 28px;
-      padding-top: 20px;
+      margin-top: 30px;
+      padding-top: 22px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .video-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      color: #ffffff;
+      color: #f5f5f5;
       margin-bottom: 14px;
       line-height: 1.4;
     }
 
     .video-wrap {
       width: 100%;
-      max-width: 315px;
+      max-width: 300px;
       margin: 0 auto;
       aspect-ratio: 9 / 16;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       background: #000;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
     .video-wrap iframe {
@@ -157,10 +157,11 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #333;
+      background: #ff6a00;
       color: #fff;
-      padding: 8px 16px;
-      border-radius: 20px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
       font-size: 13px;
       opacity: 0;
       pointer-events: none;
@@ -172,46 +173,35 @@
 <body>
   <div class="container">
     <button class="share-btn" onclick="copyLink()" title="Sao chép liên kết">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
         <polyline points="15 3 21 3 21 9"></polyline>
         <line x1="10" y1="14" x2="21" y2="3"></line>
       </svg>
     </button>
 
-    <img class="avatar" src="avatar.jpg?v=1" alt="HTLach" />
+    <img class="avatar" src="https://cdn.phototourl.com/anon/2026-12-31-0c772299-d68b-4901-955a-f3ca3716d5c7.jpg" alt="HTLach" />
 
     <h1 class="name">HTLach</h1>
     <p class="bio">HTLach Hoàn Tiền Mua Sắm - Pass Đồ KOC</p>
 
     <div class="links">
-      <!-- 1 -->
       <a class="link-btn" href="https://hoantienlach.com" target="_blank" rel="noopener">
-        <img class="link-icon" src="avatar.jpg?v=1" alt="Web HTLach" onerror="this.style.display='none'" />
-        <span>Web HTLach Hoàn Tiền Mua Sắm</span>
+        <span class="label">Web HTLach Hoàn Tiền Mua Sắm</span>
         <span class="link-arrow">&rsaquo;</span>
       </a>
 
-      <!-- 2 -->
       <a class="link-btn" href="https://your-link-pass-koc" target="_blank" rel="noopener">
-        <img class="link-icon" src="icon-koc.png" alt="HTLach Pass Đồ KOC" onerror="this.style.display='none'" />
-        <span>HTLach Pass Đồ KOC</span>
+        <span class="label">HTLach Pass Đồ KOC</span>
+        <span class="link-arrow">&rsaquo;</span>
       </a>
 
-      <!-- 3 -->
       <a class="link-btn" href="https://your-link-group-shopee" target="_blank" rel="noopener">
-        <img class="link-icon" src="icon-group.png" alt="Group Pass Mã Giảm Giá" onerror="this.style.display='none'" />
-        <span>Group Pass Mã- Giảm Giá Đặt Hộ Đơn Shopee</span>
-      </a>
-
-      <!-- 4 -->
-      <a class="link-btn" href="https://your-link-4" target="_blank" rel="noopener">
-        <img class="link-icon" src="icon-4.png" alt="Link 4" onerror="this.style.display='none'" />
-        <span>Nút thứ 4</span>
+        <span class="label">Group Pass Mã Giảm Giá - Đặt Hộ Đơn Shopee</span>
+        <span class="link-arrow">&rsaquo;</span>
       </a>
     </div>
 
-    <!-- Video hướng dẫn YouTube Shorts -->
     <div class="video-section">
       <p class="video-title">Hướng dẫn mua hàng hoàn tiền qua HTLach</p>
       <div class="video-wrap">
