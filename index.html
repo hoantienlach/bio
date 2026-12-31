@@ -189,25 +189,6 @@
       border: 0;
     }
 
-    .footer-stats {
-      margin-top: 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(28, 10, 0, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 12.5px;
-      color: #fff3e8;
-    }
-
-    .footer-stats strong {
-      color: #ffffff;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
     .toast {
       position: fixed;
       bottom: 24px;
@@ -298,11 +279,6 @@
         </iframe>
       </div>
     </div>
-
-    <div class="footer-stats" aria-label="Thống kê lượt xem">
-      <span>Lượt xem trang:</span>
-      <strong id="view-count">...</strong>
-    </div>
   </div>
 
   <div class="toast" id="toast">Đã sao chép link trang!</div>
@@ -315,45 +291,6 @@
         setTimeout(() => toast.classList.remove("show"), 2000);
       });
     }
-
-    (async function trackViews() {
-      const el = document.getElementById("view-count");
-      const namespace = "hoantienlach-github-io";
-      const key = "bio";
-      const base = `https://api.counterapi.dev/v1/${namespace}/${key}`;
-
-      const cooldownMs = 24 * 60 * 60 * 1000;
-      const seenKey = "htlach_bio_seen_at";
-      const localCountKey = "htlach_bio_local_views";
-
-      const now = Date.now();
-      const lastSeen = Number(localStorage.getItem(seenKey)) || 0;
-      const shouldCount = now - lastSeen >= cooldownMs;
-      const url = shouldCount ? `${base}/up` : `${base}/get`;
-
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("Counter error");
-        const data = await res.json();
-        if (typeof data.count === "number") {
-          if (shouldCount) {
-            localStorage.setItem(seenKey, String(now));
-          }
-          localStorage.setItem(localCountKey, String(data.count));
-          el.textContent = data.count.toLocaleString("vi-VN");
-          return;
-        }
-        throw new Error("Invalid payload");
-      } catch (_) {
-        let current = Number(localStorage.getItem(localCountKey)) || 0;
-        if (shouldCount) {
-          current += 1;
-          localStorage.setItem(localCountKey, String(current));
-          localStorage.setItem(seenKey, String(now));
-        }
-        el.textContent = current ? `${current.toLocaleString("vi-VN")} (máy này)` : "—";
-      }
-    })();
   </script>
 </body>
 </html>
