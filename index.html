@@ -85,7 +85,7 @@
       font-size: 14px;
       line-height: 1.55;
       color: #fff3e8;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .bio .contact {
@@ -93,6 +93,17 @@
       margin-top: 4px;
       font-weight: 600;
       color: #ffffff;
+    }
+
+    .browser-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #fff7ef;
+      background: rgba(34, 11, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 18px;
     }
 
     .links {
@@ -116,6 +127,9 @@
       font-size: 14.5px;
       font-weight: 700;
       line-height: 1.35;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
       box-shadow: 0 8px 22px rgba(58, 18, 0, 0.24);
       transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -140,6 +154,7 @@
     .btn-icon.web { background: #fff0e5; color: #e85d04; }
     .btn-icon.zalo { background: #e6f0ff; color: #0068ff; }
     .btn-icon.fb { background: #e7f0fd; color: #1877f2; }
+    .btn-icon.copy { background: #eaf7ee; color: #15803d; }
 
     .link-btn span.label {
       display: block;
@@ -204,13 +219,15 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
+      z-index: 99;
+      white-space: nowrap;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="container">
-    <button class="share-btn" onclick="copyLink()" title="Sao chép liên kết" type="button">
+    <button class="share-btn" onclick="copyText(window.location.href, 'Đã sao chép link trang!')" title="Sao chép liên kết" type="button">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
         <polyline points="15 3 21 3 21 9"></polyline>
@@ -227,6 +244,10 @@
       Pass Đồ KOC Và Cách Tui Tiết Kiệm Tiền Mua Hàng
       <span class="contact">Liên Hệ: 0382.902.964</span>
     </p>
+
+    <div class="browser-note">
+      Nếu bấm Zalo/Facebook báo lỗi, hãy bấm dấu <b>...</b> góc trên → <b>Mở bằng trình duyệt</b>
+    </div>
 
     <div class="links">
       <a class="link-btn" href="https://hoantienlach.com" target="_blank" rel="noopener noreferrer">
@@ -266,6 +287,17 @@
         <span class="label">Zalo Liên Hệ Hợp Tác</span>
         <span class="link-arrow">&rsaquo;</span>
       </a>
+
+      <button class="link-btn" type="button" onclick="copyText('0382902964', 'Đã sao chép số Zalo: 0382.902.964')">
+        <span class="btn-icon copy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </span>
+        <span class="label">Sao chép số Zalo: 0382.902.964</span>
+        <span class="link-arrow">&rsaquo;</span>
+      </button>
     </div>
 
     <div class="video-section">
@@ -281,7 +313,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Đã sao chép link trang!</div>
+  <div class="toast" id="toast">Đã sao chép!</div>
 
   <script>
     function showToast(msg) {
@@ -291,7 +323,7 @@
       setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, successMsg) {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
@@ -301,21 +333,20 @@
       ta.select();
       try {
         document.execCommand("copy");
-        showToast("Đã sao chép link trang!");
+        showToast(successMsg);
       } catch (e) {
         showToast("Không sao chép được, hãy copy thủ công");
       }
       document.body.removeChild(ta);
     }
 
-    function copyLink() {
-      const url = window.location.href;
+    function copyText(text, successMsg) {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url)
-          .then(() => showToast("Đã sao chép link trang!"))
-          .catch(() => fallbackCopy(url));
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
       } else {
-        fallbackCopy(url);
+        fallbackCopy(text, successMsg);
       }
     }
   </script>
