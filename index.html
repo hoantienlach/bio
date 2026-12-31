@@ -1,4 +1,313 @@
-<script>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinh Cong Hoat - Bio Link</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, #ff8524 0%, #d95b06 38%, #6d2600 100%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 38px 16px 56px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+    }
+
+    .share-btn {
+      position: absolute;
+      top: -12px;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .share-btn:hover {
+      background: rgba(255, 255, 255, 0.34);
+      transform: scale(1.05);
+    }
+
+    .avatar-ring {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      outline: 4px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 10px 24px rgba(255, 138, 36, 0.35);
+      margin: 14px auto 14px;
+      background-color: #ffffff;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      transform-origin: center;
+      display: block;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(60, 20, 0, 0.28);
+    }
+
+    .bio {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #fff3e8;
+      margin-bottom: 24px;
+    }
+
+    .bio .contact {
+      display: block;
+      margin-top: 4px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+      min-height: 58px;
+      background-color: #ffffff;
+      color: #1f140d;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 12px 44px 12px 54px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      box-shadow: 0 8px 22px rgba(58, 18, 0, 0.24);
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background-color: #fff9f4;
+      box-shadow: 0 12px 26px rgba(58, 18, 0, 0.32);
+    }
+
+    .btn-icon {
+      position: absolute;
+      left: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-icon.web { background: #fff0e5; color: #e85d04; }
+    .btn-icon.zalo { background: #e6f0ff; color: #0068ff; }
+    .btn-icon.fb { background: #e7f0fd; color: #1877f2; }
+
+    .link-btn span.label {
+      display: block;
+      text-align: center;
+    }
+
+    .link-arrow {
+      position: absolute;
+      right: 16px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #d95b06;
+    }
+
+    .video-section {
+      margin-top: 30px;
+      padding: 20px 14px 22px;
+      border-radius: 20px;
+      background: rgba(34, 11, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+    }
+
+    .video-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .video-wrap {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #140802;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 28px rgba(42, 13, 0, 0.45);
+    }
+
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .footer-stats {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(28, 10, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12.5px;
+      color: #fff3e8;
+    }
+
+    .footer-stats strong {
+      color: #ffffff;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b1104;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="share-btn" onclick="copyLink()" title="Sao chép liên kết">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+      </svg>
+    </button>
+
+    <div class="avatar-ring">
+      <img class="avatar" src="https://cdn.phototourl.com/anon/2026-12-31-a8a3bf1e-3306-4f80-9b4c-4937c544c03e.jpg" alt="Dinh Cong Hoat" />
+    </div>
+
+    <h1 class="name">Dinh Cong Hoat</h1>
+    <p class="bio">
+      Pass Đồ KOC Và Cách Tui Tiết Kiệm Tiền Mua Hàng
+      <span class="contact">Liên Hệ: 0382.902.964</span>
+    </p>
+
+    <div class="links">
+      <a class="link-btn" href="https://hoantienlach.com" target="_blank" rel="noopener">
+        <span class="btn-icon web">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span class="label">Cách Tui Tiết Kiệm Tiền Mua Hàng</span>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+
+      <a class="link-btn" href="https://zalo.me/g/gfj3msro3uikc64stc4c" target="_blank" rel="noopener">
+        <span class="btn-icon zalo">
+          <span style="font-size:10px;font-weight:900;">Z</span>
+        </span>
+        <span class="label">Pass Đồ KOC</span>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+
+      <a class="link-btn" href="https://www.facebook.com/share/g/18sj8hqGux/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <span class="btn-icon fb">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H8.2v3.2h2.8V22h2.5z"/>
+          </svg>
+        </span>
+        <span class="label">Group Pass Mã Giảm Giá<br />Đặt Hộ Đơn Shopee</span>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+
+      <a class="link-btn" href="https://zalo.me/84382902964" target="_blank" rel="noopener">
+        <span class="btn-icon zalo">
+          <span style="font-size:10px;font-weight:900;">Z</span>
+        </span>
+        <span class="label">Zalo Liên Hệ Hợp Tác</span>
+        <span class="link-arrow">&rsaquo;</span>
+      </a>
+    </div>
+
+    <div class="video-section">
+      <p class="video-title">Hướng Dẫn Tiết Kiệm Tiền Mua Hàng Nhờ HTLach</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/kD8UJLh1KJM"
+          title="Hướng Dẫn Tiết Kiệm Tiền Mua Hàng Nhờ HTLach"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="footer-stats" aria-label="Thống kê lượt xem">
+      <span>Lượt xem trang:</span>
+      <strong id="view-count">...</strong>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép link trang!</div>
+
+  <script>
     function copyLink() {
       navigator.clipboard.writeText(window.location.href).then(() => {
         const toast = document.getElementById("toast");
@@ -13,7 +322,7 @@
       const key = "bio";
       const base = `https://api.counterapi.dev/v1/${namespace}/${key}`;
 
-      const cooldownMs = 24 * 60 * 60 * 1000; // 24 giờ
+      const cooldownMs = 24 * 60 * 60 * 1000;
       const seenKey = "htlach_bio_seen_at";
       const localCountKey = "htlach_bio_local_views";
 
@@ -46,3 +355,5 @@
       }
     })();
   </script>
+</body>
+</html>
