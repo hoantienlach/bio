@@ -167,9 +167,9 @@
 
     .video-section {
       margin-top: 30px;
-      padding: 20px 14px 22px;
+      padding: 20px 14px 18px;
       border-radius: 20px;
-      background: rgba(34, 11, 0, 0.32);
+      background: rgba(34, 11, 0, 0.34);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(6px);
     }
@@ -200,30 +200,41 @@
       border: 0;
     }
 
-    .cta-orange {
-      margin-top: 18px;
+    .cta-cream {
+      margin-top: 16px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 2px;
       width: 100%;
-      min-height: 56px;
+      min-height: 60px;
+      padding: 10px 18px;
       border-radius: 15px;
       text-decoration: none;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      color: #ffffff;
-      background: linear-gradient(135deg, #ff922b 0%, #f05a00 100%);
-      border: 1.5px solid rgba(255, 232, 204, 0.75);
-      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.45);
+      color: #3b1600;
+      background: linear-gradient(180deg, #fff6ec 0%, #ffe0c2 100%);
+      border: 1px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(34, 11, 0, 0.34);
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
-    .cta-orange:hover {
+    .cta-cream:hover {
       transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 14px 30px rgba(255, 106, 0, 0.58);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 28px rgba(34, 11, 0, 0.44);
+    }
+
+    .cta-cream .cta-main {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+    }
+
+    .cta-cream .cta-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #8c3800;
     }
 
     .toast {
@@ -321,11 +332,12 @@
           allowfullscreen>
         </iframe>
       </div>
-    </div>
 
-    <a class="cta-orange" href="https://hoantienlach.com" target="_blank" rel="noopener noreferrer">
-      Vào HTLach Ngay &rsaquo;
-    </a>
+      <a class="cta-cream" href="https://hoantienlach.com" target="_blank" rel="noopener noreferrer">
+        <span class="cta-main">Vào HTLach Ngay &rsaquo;</span>
+        <span class="cta-sub">hoantienlach.com</span>
+      </a>
+    </div>
   </div>
 
   <div class="toast" id="toast">Đã sao chép link trang!</div>
